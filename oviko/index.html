@@ -14,10 +14,38 @@
 @media(max-width:690px){.wrap{padding:0 19px}.disclaimer{font-size:11px}.nav{height:65px;gap:12px}.logo{font-size:27px;gap:9px}.logo small{font-size:8px}.monogram{width:33px;height:33px}nav ul{display:none}.nav .button{font-size:12px;padding:9px 12px;min-height:39px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding-top:29px;padding-bottom:37px}.hero h1{font-size:clamp(43px,11vw,61px)}.hero p{font-size:15px;margin:17px 0 20px}.hero-art,.hero-art svg{min-height:0;height:320px}.hero-art{border-radius:12px 12px 48px 12px}.art-label{font-size:10px}.quickfacts{display:flex;flex-direction:column}.fact{border-right:0;border-bottom:1px solid var(--line);padding:15px 0}.section{padding:49px 0}.section-head{display:block;margin-bottom:22px}.section-head p{margin-top:12px}.cards{grid-template-columns:1fr;gap:16px}.card-visual{height:220px}.materials{grid-template-columns:1fr;padding:26px 20px;gap:23px;border-radius:14px}.swatches{gap:7px}.swatch{min-height:105px;padding:6px}.swatch span{font-size:10px;padding:4px 5px}.steps{grid-template-columns:repeat(2,1fr);gap:23px 15px;margin-top:23px}.step span{font-size:31px}.step h3{font-size:21px}.step p{font-size:13px}.brief-shell{display:block;padding:24px 15px;border-radius:15px}.brief-shell .intro{padding:0 4px 21px}.brief-card{padding:18px 14px}.fields-row{gap:8px}.chips label{padding:8px;font-size:12px}.contact{grid-template-columns:1fr;padding:35px 0 24px}.contact .address{padding:0;border:0}.footer{flex-direction:column;gap:8px}.hero-buttons .button{flex:1;white-space:nowrap;font-size:13px;padding:12px 10px}.section-head h2{font-size:37px}}
 @media(max-width:370px){.hero-art,.hero-art svg{height:268px}.hero-buttons .button{flex:1 0 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* compact enquiry experience */
+.brief-shell{background:#e8e8dc;padding:37px;gap:40px;border:1px solid #d6dacb;border-radius:20px;align-items:start}
+.brief-shell h2{font-size:clamp(35px,3.8vw,51px);line-height:1.04;margin:13px 0 15px}
+.brief-shell .intro p{font-size:15px;line-height:1.6;max-width:330px}
+.direct-contact{margin-top:24px;padding-top:20px;border-top:1px solid #cbd1c0}
+.direct-contact span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.direct-contact a{color:var(--olive);display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.direct-contact a:hover{text-decoration:underline}
+.brief-card{padding:25px;border:1px solid #d6dacb;border-radius:14px;box-shadow:0 12px 30px #39493b0d}
+.field{margin:0 0 17px}.field legend,.fieldlabel{font-size:13px;margin:0 0 6px;font-weight:700}.field legend small{font-weight:400;font-size:11px;color:var(--muted);margin-left:5px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chips label{display:flex;align-items:center;gap:7px;padding:8px 9px;min-height:43px;border-radius:7px;font-size:13px;line-height:1.15;transition:.15s}
+.chips label span{min-width:0}.chips input{width:15px;height:15px;flex-shrink:0}.chips label:has(input:checked){background:#e5ebe0;border:1px solid #708568;box-shadow:inset 0 0 0 1px #70856833}
+.fields-row{gap:9px}.fields-row .fieldlabel{font-size:12px;font-weight:500;color:var(--muted)}
+.field input[type=number],.field select{font-size:14px;height:43px;border-radius:7px;padding:9px 10px;border-color:#ccd1c5;min-width:0;background:#fff}
+.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-pair .field{min-width:0}
+.submit-action{width:100%;border-radius:8px;min-height:49px;justify-content:center;letter-spacing:.01em}
+.form-note{margin-top:10px;text-align:center;color:#646b63;font-size:11px;line-height:1.35}
+.summary{background:#f0f3eb;border:1px solid #c6d2be;border-left:1px solid #c6d2be;border-radius:12px;margin-top:14px;padding:15px}
+.success-head{display:flex;align-items:flex-start;gap:11px}.success-icon{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:50%;background:#c9dbc1;color:#3e6042;font-weight:700;font-size:19px}
+.success-head strong{font:400 22px/1.05 Georgia,serif;color:#304630;display:block;margin:1px 0 5px}
+.success-head small{margin:0;color:#52644f;font-size:12px;line-height:1.4}
+.summary pre{padding:11px 0;border-top:1px solid #d7dfd1;border-bottom:1px solid #d7dfd1;margin:13px 0;white-space:pre-wrap;font-size:13px;line-height:1.5}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result-actions .button{padding:10px 8px;min-height:43px;border-radius:7px;font-size:12px}
+.contact .phone:hover{text-decoration:underline}
+@media(max-width:940px){.brief-shell{gap:22px;padding:28px}.brief-card{padding:20px}}
+@media(max-width:690px){.hero-buttons .button{flex:1;font-size:13px}.brief-shell{padding:20px 14px;gap:0;border-radius:13px;background:#e8e8dc}.brief-shell .intro{padding:0 4px 17px}.brief-shell h2{font-size:32px;line-height:1.07;margin:9px 0 10px}.brief-shell h2 br{display:none}.brief-shell .intro p{font-size:14px;line-height:1.45}.direct-contact{margin-top:12px;padding-top:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}.direct-contact span{font-size:11px;margin:0}.direct-contact a{font-size:13px;gap:4px}.direct-contact svg{width:15px;height:15px}.brief-card{padding:14px 12px;border-radius:11px;box-shadow:none}.field{margin-bottom:13px}.chips{gap:6px}.chips label{font-size:12px;padding:7px 5px;gap:4px;min-height:40px}.chips input{width:13px;height:13px}.field input[type=number],.field select{height:42px;font-size:16px;padding:7px 8px}.field-pair{grid-template-columns:1fr;gap:0}.summary{padding:12px;margin-top:12px}.summary .success-head strong{font-size:21px}}
+@media(max-width:360px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-buttons .button{flex:1 0 100%}}
 </style>
 </head>
 <body>
-<div class="disclaimer"><b>Демонстрационная концепция сайта (не официальный сайт)</b> · Материалы и изображения для обсуждения с владельцем</div>
+<div class="disclaimer"><b>Демонстрационная концепция сайта (не официальный сайт)</b></div>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
 <defs>
 <linearGradient id="warmwall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e8d9"/><stop offset="1" stop-color="#b9ab95"/></linearGradient>
@@ -77,7 +105,7 @@
 <header class="wrap">
 <div class="nav"><a href="#top" class="logo" aria-label="ОВИКо, на главную"><span class="monogram">О</span><span>ОВИКо<small>МЕБЕЛЬ ПОД ВАШ ДОМ</small></span></a>
 <nav aria-label="Навигация по странице"><ul><li><a href="#catalog">Каталог</a></li><li><a href="#materials">Материалы</a></li><li><a href="#process">Как заказать</a></li><li><a href="#contacts">Контакты</a></li></ul></nav>
-<a href="#brief" class="button">Обсудить проект <span class="arrow" aria-hidden="true">↗</span></a></div>
+<a href="#brief" class="button">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></a></div>
 </header>
 <main id="top">
 <div class="wrap">
@@ -86,50 +114,50 @@
 <div class="eyebrow">Салават · Мебель на заказ</div>
 <h1 id="main-heading">Мебель, которая <em>на своём месте.</em></h1>
 <p>Кухни, шкафы и корпусная мебель по индивидуальным размерам. Подберите направление, материалы и планировку будущего проекта.</p>
-<div class="hero-buttons"><a class="button" href="#brief">Начать проект <span class="arrow" aria-hidden="true">↗</span></a><a class="button secondary" href="#catalog">Смотреть варианты</a></div>
+<div class="hero-buttons"><a class="button" href="#brief">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></a><a class="button secondary" href="tel:+79177892214">Связаться</a></div>
 </div>
-<figure class="hero-art" style="margin:0"><svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Авторская интерьерная иллюстрация кухни с островом, деревянными фасадами и шалфейными шкафами"><use href="#scene-kitchen"/></svg><figcaption class="art-label">Концептуальная интерьерная иллюстрация · не фото работы ОВИКо</figcaption><div class="hero-index" aria-hidden="true">01</div></figure>
+<figure class="hero-art" style="margin:0"><svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Авторская интерьерная иллюстрация кухни с островом, деревянными фасадами и шалфейными шкафами"><use href="#scene-kitchen"/></svg><figcaption class="art-label">Иллюстрация интерьера · не фото работ</figcaption><div class="hero-index" aria-hidden="true">01</div></figure>
 </section>
 <div class="quickfacts">
 <div class="fact"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="7" width="28" height="26" rx="2"/><path d="M6 17h28M17 7v26M12 12h1m15 0h1m-6 10v6m-11-6v6"/></svg><div><b>Корпусная мебель</b><span>Под индивидуальное пространство</span></div></div>
-<div class="fact"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l9-8 21 21-9 9L5 13zM10 15l4-4m1 9 4-4m1 9 4-4m1 9 4-4"/></svg><div><b>Размеры и пожелания</b><span>От идеи к предварительному брифу</span></div></div>
+<div class="fact"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l9-8 21 21-9 9L5 13zM10 15l4-4m1 9 4-4m1 9 4-4m1 9 4-4"/></svg><div><b>Размеры и пожелания</b><span>Замер и проектирование</span></div></div>
 <div class="fact"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 5C13 5 8 10 8 17c0 11 12 18 12 18s12-7 12-18C32 10 27 5 20 5Z"/><circle cx="20" cy="17" r="4"/></svg><div><b>Местный адрес</b><span>Салават, ул. Нуриманова, 6</span></div></div>
 </div>
 <section class="section" id="catalog">
-<div class="section-head"><div><div class="eyebrow">Варианты для вашего дома</div><h2>Комнаты и решения</h2></div><p>Выберите нужный тип мебели и посмотрите, как может выглядеть начальный запрос на индивидуальный проект.</p></div>
+<div class="section-head"><div><div class="eyebrow">Варианты для вашего дома</div><h2>Комнаты и решения</h2></div><p>Выберите нужную мебель и оставьте заявку, чтобы обсудить размеры, материалы и стоимость.</p></div>
 <div class="cards">
-<article class="card"><div class="card-visual"><svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-kitchen"/></svg><span class="card-num">01</span></div><div class="card-content"><h3>Кухни</h3><p>Прямые, угловые, с островом. Хранение, рабочая поверхность и удобная планировка.</p><button type="button" data-type="Кухня">Обсудить кухню <span class="arrow">↗</span></button></div></article>
-<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-closet"/></svg><span class="card-num">02</span></div><div class="card-content"><h3>Шкафы и гардеробные</h3><p>Встроенные и отдельно стоящие решения, продуманное наполнение по размерам.</p><button type="button" data-type="Шкаф / гардеробная">Подобрать шкаф <span class="arrow">↗</span></button></div></article>
-<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-hall"/></svg><span class="card-num">03</span></div><div class="card-content"><h3>Прихожие</h3><p>Места для верхней одежды, обуви, зеркала и удобной посадки в небольшом пространстве.</p><button type="button" data-type="Прихожая">Обсудить прихожую <span class="arrow">↗</span></button></div></article>
-<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-study"/></svg><span class="card-num">04</span></div><div class="card-content"><h3>Детские и рабочие зоны</h3><p>Столы, полки и системы хранения, которые учитывают привычки и потребности семьи.</p><button type="button" data-type="Детская / рабочая зона">Обсудить решение <span class="arrow">↗</span></button></div></article>
-<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-dresser"/></svg><span class="card-num">05</span></div><div class="card-content"><h3>Комоды и тумбы</h3><p>Корпусная мебель для гостиной и спальни: под нишу, стену и вещи, которые нужно хранить.</p><button type="button" data-type="Комод / тумба">Подобрать вариант <span class="arrow">↗</span></button></div></article>
-<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-office"/></svg><span class="card-num">06</span></div><div class="card-content"><h3>Офис и другие задачи</h3><p>Рабочие столы, стеллажи и мебель для коммерческого пространства по индивидуальному заданию.</p><button type="button" data-type="Офис / другое">Обсудить проект <span class="arrow">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-kitchen"/></svg><span class="card-num">01</span></div><div class="card-content"><h3>Кухни</h3><p>Прямые, угловые, с островом. Хранение, рабочая поверхность и удобная планировка.</p><button type="button" data-type="Кухня">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-closet"/></svg><span class="card-num">02</span></div><div class="card-content"><h3>Шкафы и гардеробные</h3><p>Встроенные и отдельно стоящие решения, продуманное наполнение по размерам.</p><button type="button" data-type="Шкаф / гардеробная">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-hall"/></svg><span class="card-num">03</span></div><div class="card-content"><h3>Прихожие</h3><p>Места для верхней одежды, обуви, зеркала и удобной посадки в небольшом пространстве.</p><button type="button" data-type="Прихожая">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-study"/></svg><span class="card-num">04</span></div><div class="card-content"><h3>Детские и рабочие зоны</h3><p>Столы, полки и системы хранения, которые учитывают привычки и потребности семьи.</p><button type="button" data-type="Детская / рабочая зона">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-dresser"/></svg><span class="card-num">05</span></div><div class="card-content"><h3>Комоды и тумбы</h3><p>Корпусная мебель для гостиной и спальни: под нишу, стену и вещи, которые нужно хранить.</p><button type="button" data-type="Комод / тумба">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+<article class="card"><div class="card-visual"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-office"/></svg><span class="card-num">06</span></div><div class="card-content"><h3>Офис и другие задачи</h3><p>Рабочие столы, стеллажи и мебель для коммерческого пространства по индивидуальному заданию.</p><button type="button" data-type="Офис / другое">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button></div></article>
 </div>
-<p class="caption">Все интерьерные изображения изготовлены специально для демонстрации дизайна страницы. Это не фотографии выполненных заказов.</p>
+<p class="caption">Иллюстрации для концепции, не фотографии работ ОВИКо.</p>
 </section>
-<section class="materials" id="materials"><div><div class="eyebrow">Внешний вид</div><h2>Важны нюансы.</h2><p>Текстура дерева, спокойные оттенки и приятная тактильность. Здесь можно представить сочетания, которые подойдут вашему интерьеру.</p></div><div><div class="swatches" aria-label="Примеры цветовых решений"><div class="swatch"><span>Тёплое дерево</span></div><div class="swatch"><span>Светлый матовый</span></div><div class="swatch"><span>Шалфей</span></div></div><p class="caption" style="color:#e4e9dc;font-size:11px">Оттенки условные. Наличие материалов и фурнитуры уточняется у компании.</p></div></section>
-<section class="section" id="process"><div class="section-head"><div><div class="eyebrow">Путь к проекту</div><h2>От идеи к мебели</h2></div><p>Пример логики взаимодействия с клиентом, которую можно согласовать с компанией.</p></div>
+<section class="materials" id="materials"><div><div class="eyebrow">Внешний вид</div><h2>Важны нюансы.</h2><p>Текстура дерева, спокойные оттенки и приятная тактильность. Подберите оттенки, которые гармонируют с вашим интерьером.</p></div><div><div class="swatches" aria-label="Примеры цветовых решений"><div class="swatch"><span>Тёплое дерево</span></div><div class="swatch"><span>Светлый матовый</span></div><div class="swatch"><span>Шалфей</span></div></div><p class="caption" style="color:#e4e9dc;font-size:11px">Оттенки условные. Наличие материалов и фурнитуры уточняется у компании.</p></div></section>
+<section class="section" id="process"><div class="section-head"><div><div class="eyebrow">Путь к проекту</div><h2>От идеи к мебели</h2></div><p>Четыре этапа работы: от первого разговора и замеров до согласования проекта и изготовления.</p></div>
 <div class="steps"><div class="step"><span>01.</span><h3>Задача</h3><p>Обсуждение мебели, помещения и предпочтений.</p></div><div class="step"><span>02.</span><h3>Размеры</h3><p>Уточнение габаритов и особенностей пространства.</p></div><div class="step"><span>03.</span><h3>Проект</h3><p>Подбор комплектации, материалов и согласование стоимости.</p></div><div class="step"><span>04.</span><h3>Реализация</h3><p>Согласование изготовления, доставки и монтажа.</p></div></div></section>
-<section class="brief-shell" id="brief" aria-labelledby="brief-heading"><div class="intro"><div class="eyebrow">Интерактивный бриф</div><h2 id="brief-heading">Расскажите о своём проекте</h2><p>Четыре простых пункта помогут сформулировать пожелания. Точный расчёт зависит от материалов, размеров и комплектации.</p><p class="notice">Это демонстрация формы. Никакие данные не передаются и не сохраняются вне страницы.</p></div>
+<section class="brief-shell" id="brief" aria-labelledby="brief-heading"><div class="intro"><div class="eyebrow">Индивидуальный проект</div><h2 id="brief-heading">Оставить заявку <br>на замер</h2><p>Выберите мебель и укажите пожелания. Размеры можно уточнить позже, а стоимость — после обсуждения проекта.</p><div class="direct-contact"><span>Есть вопросы? Позвоните</span><a href="tel:+79177892214"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3H4c-.5 0-1 .4-1 1 0 9 8 17 17 17 .6 0 1-.5 1-1v-3l-5-2-2 2c-4-1-6-4-7-7l2-2-2-5z"/></svg> +7 (917) 789-22-14</a></div></div>
 <form class="brief-card" id="project-form">
-<fieldset class="field"><legend>1. Что нужно изготовить?</legend><div class="chips">
-<label><input name="type" type="radio" value="Кухня" checked> Кухня</label>
-<label><input name="type" type="radio" value="Шкаф / гардеробная"> Шкаф</label>
-<label><input name="type" type="radio" value="Прихожая"> Прихожая</label>
-<label><input name="type" type="radio" value="Детская / рабочая зона"> Детская / стол</label>
-<label><input name="type" type="radio" value="Комод / тумба"> Комод</label>
-<label><input name="type" type="radio" value="Офис / другое"> Другое</label>
+<fieldset class="field"><legend>Что нужно изготовить?</legend><div class="chips">
+<label><input name="type" type="radio" value="Кухня" checked><span>Кухня</span></label>
+<label><input name="type" type="radio" value="Шкаф / гардеробная"><span>Шкаф</span></label>
+<label><input name="type" type="radio" value="Прихожая"><span>Прихожая</span></label>
+<label><input name="type" type="radio" value="Детская / рабочая зона"><span>Детская / стол</span></label>
+<label><input name="type" type="radio" value="Комод / тумба"><span>Комод</span></label>
+<label><input name="type" type="radio" value="Офис / другое"><span>Другое</span></label>
 </div></fieldset>
-<fieldset class="field"><legend>2. Примерные размеры, см (по желанию)</legend><div class="fields-row"><label><span class="fieldlabel">Ширина</span><input id="width" type="number" min="1" max="3000" step="1" inputmode="numeric" placeholder="Например, 250"></label><label><span class="fieldlabel">Высота</span><input id="height" type="number" min="1" max="1000" step="1" inputmode="numeric" placeholder="Например, 240"></label></div></fieldset>
-<div class="field"><label class="fieldlabel" for="style">3. Предпочитаемый внешний вид</label><select id="style"><option value="Пока не определился(-ась)">Пока не определился(-ась)</option><option>Современный минимализм</option><option>Дерево и натуральные оттенки</option><option>Светлая классика</option><option>Спокойные матовые фасады</option><option>Нужен совет по дизайну</option></select></div>
-<div class="field"><label class="fieldlabel" for="stage">4. На каком этапе проект?</label><select id="stage"><option>Есть идея, нужно обсудить</option><option>Есть размеры, нужен расчёт</option><option>Есть эскиз, нужно изготовление</option><option>Нужен замер и проектирование</option></select></div>
-<p class="help">Имя, номер телефона и другие персональные данные не требуются.</p>
-<button class="button" type="submit">Сформировать демо-бриф <span class="arrow" aria-hidden="true">↗</span></button>
-<div class="summary" id="summary" hidden role="status" aria-live="polite"><strong>Ваш демонстрационный бриф</strong><pre id="result"></pre><small>Это только текст для обсуждения. Заявка не отправлена.</small><button type="button" class="button secondary" id="copy">Скопировать текст</button></div>
+<fieldset class="field"><legend>Размеры, см <small>необязательно</small></legend><div class="fields-row"><label><span class="fieldlabel">Ширина</span><input id="width" type="number" min="1" max="3000" step="1" inputmode="numeric" placeholder="Например, 250"></label><label><span class="fieldlabel">Высота</span><input id="height" type="number" min="1" max="1000" step="1" inputmode="numeric" placeholder="Например, 240"></label></div></fieldset>
+<div class="field-pair"><div class="field"><label class="fieldlabel" for="style">Стиль</label><select id="style"><option value="Пока не определился(-ась)">На ваш совет</option><option>Современный минимализм</option><option>Дерево и натуральные оттенки</option><option>Светлая классика</option><option>Спокойные матовые фасады</option><option>Нужен совет по дизайну</option></select></div>
+<div class="field"><label class="fieldlabel" for="stage">Что сейчас нужно?</label><select id="stage"><option>Нужен замер и проектирование</option><option>Есть идея, нужно обсудить</option><option>Есть размеры, нужен расчёт</option><option>Есть эскиз, нужно изготовление</option></select></div></div>
+<button class="button submit-action" type="submit">Оставить заявку <span class="arrow" aria-hidden="true">↗</span></button>
+<p class="form-note">В макете заявки не отправляются.</p>
+<div class="summary" id="summary" hidden role="status" aria-live="polite" tabindex="-1"><div class="success-head"><span class="success-icon" aria-hidden="true">✓</span><div><strong>Заявка подготовлена</strong><small>Не отправлена. Позвоните, чтобы согласовать замер.</small></div></div><pre id="result"></pre><div class="result-actions"><a class="button" href="tel:+79177892214">Позвонить</a><button type="button" class="button secondary" id="copy">Скопировать текст</button></div></div>
 </form>
 </section>
-<section class="contact" id="contacts"><div><div class="eyebrow">Публичные данные компании</div><h2>ОВИКо · Салават</h2><p>Корпусная мебель на заказ</p></div><div class="address"><p>Республика Башкортостан, Салават<br>ул. Нуриманова, д. 6</p><span class="phone">+7 (917) 789-22-14</span><a class="map-link" href="https://yandex.ru/maps/org/oviko/175720599395/" target="_blank" rel="noopener noreferrer">Карточка компании на Яндекс Картах <span aria-hidden="true">↗</span></a><p class="notice">Контактные данные из публичной карточки. График работы, условия заказа и стоимость уточняйте у компании.</p></div></section>
-<footer class="footer"><div><strong>Демонстрационная концепция ОВИКо.</strong><br>Не является официальным сайтом компании.</div><div>Иллюстрации оригинальные · Бриф не отправляется</div></footer>
+<section class="contact" id="contacts"><div><div class="eyebrow">Контакты</div><h2>ОВИКо · Салават</h2><p>Корпусная мебель на заказ</p></div><div class="address"><p>Республика Башкортостан, Салават<br>ул. Нуриманова, д. 6</p><a class="phone" href="tel:+79177892214">+7 (917) 789-22-14</a><a class="map-link" href="https://yandex.ru/maps/org/oviko/175720599395/" target="_blank" rel="noopener noreferrer">Карточка компании на Яндекс Картах <span aria-hidden="true">↗</span></a><p class="notice">График работы и условия заказа уточняйте по телефону.</p></div></section>
+<footer class="footer"><div><strong>Демонстрационная концепция ОВИКо.</strong><br>Не является официальным сайтом компании.</div><div>Справочные сведения · Авторские иллюстрации</div></footer>
 </div>
 </main>
 <script>
@@ -141,7 +169,8 @@ document.querySelectorAll('[data-type]').forEach(button=>button.addEventListener
   for(const radio of form.elements.type){if(radio.value===desired){radio.checked=true;break}}
   summary.hidden=true;
   document.getElementById('brief').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  setTimeout(()=>form.elements.type[0].focus({preventScroll:true}),180);
+  const current=[...form.elements.type].find(radio=>radio.checked);
+  setTimeout(()=>current&&current.focus({preventScroll:true}),180);
 }));
 form.addEventListener('input',()=>{summary.hidden=true;copy.textContent='Скопировать текст';});
 form.addEventListener('submit',event=>{
@@ -152,6 +181,8 @@ form.addEventListener('submit',event=>{
   result.textContent='Тип мебели: '+form.elements.type.value+'\nРазмеры: '+dimensions+'\nСтиль: '+document.getElementById('style').value+'\nЭтап: '+document.getElementById('stage').value;
   copy.textContent='Скопировать текст';
   summary.hidden=false;
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
 copy.addEventListener('click',async ()=>{
   try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(result.textContent);copy.textContent='✓ Скопировано';}
