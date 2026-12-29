@@ -1,22 +1,207 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Тарелкин — роллы и WOK · Салават</title>
-<link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script>
-<script src="app.js" defer></script>
-</head><body>
-<div class="preview">Неофициальная концепция интернет-магазина · заявки не отправляются</div>
-<header><div class="wrap top"><a class="brand" href="#home"><span class="brand-icon">◉</span><span>тарелкин<span class="brand-sub">РОЛЛЫ &amp; WOK</span></span></a><nav aria-label="Навигация"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#contact">Контакты</a></nav><a class="phone" href="tel:+79870435726">+7 (987) 043-57-26</a><button class="cart-button" id="openCart">Корзина <span id="cartCount">0</span></button></div></header>
-<main id="home"><section class="hero wrap"><div class="hero-copy"><span class="eyebrow"><span class="dot"></span> САЛАВАТ · РОЛЛЫ &amp; WOK</span><h1>Вкусно.<br>Свежо.<br><em>По-твоему.</em></h1><p>Любимые роллы, сеты и WOK. Выбирай, собирай свой заказ и наслаждайся.</p><a class="primary" href="#menu">Выбрать блюда <span>↗</span></a><div class="hero-note">Доставка по городу от 1 000 ₽ за наш счёт*</div></div><div class="hero-art"><div class="hero-art-copy"><span class="hero-mini">САЛАВАТ · ЯПОНСКАЯ КУХНЯ</span><strong>Время<br>роллов.</strong></div><div class="hero-food"><img src="assets/2377515.webp" alt="Сет Тарелкин"><span>Сет «Тарелкин» <b>579 ₽</b></span></div><div class="hero-small"><img src="assets/2377440.webp" alt="Ролл Филадельфия"><span>Филадельфия</span></div><div class="hero-caption">01 — СЕТЫ / РОЛЛЫ</div></div></section>
-<section class="wrap highlights" aria-label="Разделы каталога"><div class="highlight-title"><span>ВЫБИРАЙ ПО НАСТРОЕНИЮ</span><span>01 — МЕНЮ</span></div><div id="featuredCategories" class="featured-categories"></div></section>
-<section class="wrap menu" id="menu"><div class="section-title"><div><p class="eyebrow">01 / РАЗДЕЛ МЕНЮ</p><h2>Что закажем?</h2></div><label class="search"><span>⌕</span><input id="query" type="search" placeholder="Найти блюдо" aria-label="Поиск по меню"></label></div><div id="categories" class="categories" role="group" aria-label="Категории меню"></div><div class="menu-tools"><div id="resultCount" class="result-count"></div><label class="sort-label">Сортировка <select id="sort"><option value="source">Как в меню</option><option value="priceAsc">Сначала дешевле</option><option value="priceDesc">Сначала дороже</option><option value="name">По названию</option></select></label></div><div class="product-grid" id="products" aria-live="polite"></div></section>
-<section id="delivery" class="wrap delivery"><div><p class="eyebrow">02 / ДОСТАВКА</p><h2>Горячее к твоему столу</h2><p>Условия доставки приведены по опубликованной информации сообщества. Актуальность уточняется при заказе.</p></div><div class="delivery-cards"><article><h3>Город</h3><span>от 1 000 ₽</span><p>Доставка за счёт заведения</p></article><article><h3>Частный сектор</h3><span>от 1 500 ₽</span><p>116-й, Спутник, Желанный</p></article><article><h3>Промзона</h3><span>от 2 000 ₽</span><p>Доставка за счёт заведения</p></article></div></section>
-<section class="wrap contacts" id="contact"><div><p class="eyebrow">03 / КОНТАКТЫ</p><h2>Мы в Салавате</h2><p>ул. Губкина, 15А</p><p>Вс–чт 10:05–21:30 · Пт–сб 10:05–22:00</p></div><div class="contact-links"><a href="tel:+79870435726">+7 (987) 043-57-26</a><a href="tel:+79870435727">+7 (987) 043-57-27</a><a href="https://vk.com/tarelkin_slv" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте ↗</a></div></section></main>
-<footer><div class="wrap footer"><strong>ТАРЕЛКИН</strong><small>Неофициальная концепция сайта. Меню импортировано из <a href="https://vk.ru/market-88187474" target="_blank" rel="noopener noreferrer">каталога ВКонтакте</a>. Актуальность цен и условий уточняется у заведения. <span id="catalogStatus"></span></small></div></footer>
-<dialog id="cartDialog"><div class="drawer"><div class="drawer-head"><h2>Ваш заказ</h2><button class="icon" data-close="cartDialog" aria-label="Закрыть корзину">×</button></div><div class="cart-benefit" id="cartBenefit"></div><div id="cartItems"></div><div class="cart-summary"><div>Стоимость блюд <strong id="cartTotal">0 ₽</strong></div><button id="checkoutButton" class="primary" disabled>Оформить заказ</button></div></div></dialog>
-<dialog id="checkoutDialog"><form id="checkoutForm" class="drawer"><div class="drawer-head"><h2>Оформление</h2><button type="button" class="icon" data-close="checkoutDialog" aria-label="Закрыть">×</button></div><p>Тестовая форма: заявки не отправляются, оплата не списывается.</p><label>Способ получения<select name="method" id="method"><option value="delivery">Доставка</option><option value="pickup">Самовывоз</option></select></label><div id="addressField"><label>Район<select name="zone" id="zone"><option value="1000">Город (от 1 000 ₽)</option><option value="1500">Частный сектор (от 1 500 ₽)</option><option value="2000">Промзона (от 2 000 ₽)</option></select></label><label>Адрес<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></label></div><label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label>Комментарий<textarea name="comment" rows="2" placeholder="Приборы, время, пожелания"></textarea></label><div class="checkout-info" id="deliveryHint"></div><button class="primary" type="submit">Проверить заказ</button><p id="checkoutResult" role="status"></p></form></dialog>
-<button id="mobileCart" class="mobile-cart" aria-label="Открыть корзину" hidden><span>Корзина</span><strong id="mobileCartTotal">0 ₽</strong></button>
-<dialog id="productDialog"><div class="drawer" id="productDetail"></div></dialog>
-</body></html>
+<html lang="ru" id="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f3">
+  <meta name="robots" content="noindex,follow">
+  <title>Тарелкин — доставка роллов, сетов и WOK в Салавате</title>
+  <meta name="description" content="Меню Тарелкина в Салавате. Выберите роллы, сеты, WOK и закуски. Заказ по телефону или во ВКонтакте. Самовывоз с ул. Губкина, 15А.">
+  <meta property="og:title" content="Тарелкин · Роллы и WOK в Салавате">
+  <meta property="og:description" content="Соберите заказ с доставкой или самовывозом. По городу доставляем бесплатно от 1 000 ₽.">
+  <meta property="og:image" content="https://stalker01022009.github.io/web-demos/tarelkin-slavat/assets/rolls.webp">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="catalog.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.7 3.9 13A5.9 5.9 0 0 1 12 4.5a5.9 5.9 0 0 1 8.1 8.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1 12A2 2 0 0 1 18.5 22h-13a2 2 0 0 1-2-2.5zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.8 3.1 11 8c.3.6.1 1.2-.3 1.6l-1.6 1.5c1 1.6 2.3 2.9 4 3.9l1.5-1.7c.5-.5 1-.6 1.6-.3l4.8 2.3c.6.3.9.9.8 1.6l-.6 3.1c-.2 1.1-.9 1.8-2.1 1.7C10.7 21 3.1 13.4 2.3 5.1c-.1-1.1.5-1.9 1.5-2.1l3.3-.7c.7-.1 1.4.2 1.7.8Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 21V3M3 7l4-4 4 4m6-4v18m-4-4 4 4 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 17V5h13v12H9m-7 0h2m11-8h4l3 5v3h-2m-5 0h1"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-5 4v7m4-7v7M5 6l1 15h12l1-15"/></symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 5h3.8c.3 5.9 2.8 8.6 4.8 9.2V5h3.5v5.3c2-.2 4.3-2.7 5-5.3H22c-.6 3.1-3.1 5.9-4.9 7 1.8.8 4.8 3.3 5.9 7h-4.1c-.8-2.5-3-4.6-5.8-4.9V19C5 19 1.4 13.4 1 5Z"/></symbol>
+</defs></svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="assets/mark.svg" width="56" height="51" alt="">Тарелкин</a>
+    <a class="city" href="#contact"><svg aria-hidden="true" class="i"><use href="#i-pin"/></svg>Салават</a>
+    <nav aria-label="Основная навигация">
+      <a href="#menu" data-menu>Меню</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="call"><a href="tel:+79870435726">+7 (987) 043-57-26</a><span class="hours" data-hours>Ежедневно с 10:05</span></div>
+    <div class="actions">
+      <button class="circle favorite" aria-label="Избранное" id="saved"><svg aria-hidden="true" class="i"><use href="#i-heart"/></svg><span hidden id="favCount"></span></button>
+      <button class="cart-button pill" data-cart><svg aria-hidden="true" class="i"><use href="#i-bag"/></svg><span>Корзина</span><strong id="miniTotal">0 ₽</strong></button>
+      <button class="circle burger" id="burger" aria-label="Навигация"><svg aria-hidden="true" class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-label="Предложения" aria-roledescription="Карусель" data-slide="0">
+    <img id="cover" class="cover" src="assets/rolls.webp" srcset="assets/rolls-sm.webp 960w, assets/rolls.webp 1942w" sizes="(max-width: 650px) 140vw, 85vw" fetchpriority="high" alt="">
+    <div class="hero-copy" aria-live="polite">
+      <h1><span id="line1">Роллы и WOK</span><br><span id="line2">в Салавате</span><svg class="stroke" viewBox="0 0 342 21" aria-hidden="true"><path d="M1 16Q84 1 197 2q92 0 143 11-71-5-111-4 49 1 90 8Q195 5 4 20l22-5Z"/></svg></h1>
+      <p id="tagline">Бесплатная доставка по городу от&nbsp;1&nbsp;000&nbsp;₽</p>
+      <a class="pill primary" href="#menu" id="choose"><span>Выбрать блюда</span><svg aria-hidden="true" class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <svg class="sketch" aria-hidden="true" fill="none" viewBox="0 0 120 86"><path d="M4 75c32 1 73-43 50-42-24 2-6 69 57-21m-23 4 25-8-4 25" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="dots">
+      <button aria-label="Роллы и WOK" aria-pressed="true"></button>
+      <button aria-label="Сеты на компанию" aria-pressed="false"></button>
+      <button aria-label="Лапша WOK" aria-pressed="false"></button>
+    </div>
+    <div class="hero-arrows">
+      <button class="circle" aria-label="Предыдущий баннер" id="prev"><svg aria-hidden="true" class="i"><use href="#i-prev"/></svg></button>
+      <button class="circle" aria-label="Следующий баннер" id="next"><svg aria-hidden="true" class="i"><use href="#i-next"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap menu" id="menu" aria-labelledby="menuTitle">
+    <div class="tools">
+      <h2 id="menuTitle">Меню<svg class="rays" viewBox="0 0 34 31" aria-hidden="true"><path d="M1 15 3 2Q5-1 8 2L5 16Zm8 3L22 4q6-1 4 5L12 21Zm6 7 15-3q4 2 1 5l-16 2Z"/></svg></h2>
+      <label class="search"><svg aria-hidden="true" class="i"><use href="#i-lens"/></svg><input type="search" id="query" autocomplete="off" placeholder="Поиск по меню" aria-label="Поиск по меню"></label>
+      <label class="ordering" title="Сортировка"><svg aria-hidden="true" class="i"><use href="#i-sort"/></svg><span id="orderLabel">По умолчанию</span><svg aria-hidden="true" class="i"><use href="#i-down"/></svg>
+        <select id="sort" aria-label="Сортировка">
+          <option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option><option value="name">По названию</option>
+        </select>
+      </label>
+    </div>
+    <div class="rail"><div class="categories" id="filters" role="group" aria-label="Категории блюд"></div></div>
+    <div id="result" class="sr" role="status"></div>
+    <div id="products" class="products"></div>
+    <div class="more" id="more" hidden><button type="button" class="pill" id="loadMore">Показать ещё <svg aria-hidden="true" class="i"><use href="#i-down"/></svg></button><small id="position"></small></div>
+    <noscript><p>Для интерактивного меню включите JavaScript или откройте <a href="https://vk.ru/market-88187474">каталог во ВКонтакте</a>. Заказы по телефону <a href="tel:+79870435726">+7 (987) 043-57-26</a>.</p></noscript>
+  </section>
+  <section class="wrap delivery" id="delivery">
+    <div class="intro">
+      <h2>Доставка<br> и самовывоз</h2>
+      <p>Если сумма заказа меньше указанной, стоимость доставки уточните у оператора.</p>
+    </div>
+    <div class="zones">
+      <h3><svg aria-hidden="true" class="i"><use href="#i-truck"/></svg> Бесплатная доставка</h3>
+      <dl>
+        <div><dt>По Салавату</dt><dd>от 1 000 ₽</dd></div>
+        <div><dt>Частный сектор<small>116-й, Спутник, Желанный, Мусино</small></dt><dd>от 1 500 ₽</dd></div>
+        <div><dt>Промзона</dt><dd>от 2 000 ₽</dd></div>
+      </dl>
+    </div>
+    <div class="pickup">
+      <h3><svg aria-hidden="true" class="i"><use href="#i-bag"/></svg> Самовывоз</h3>
+      <p>Салават, ул. Губкина, 15А</p>
+      <a class="pill" href="https://yandex.ru/maps/?text=Салават%2C%20улица%20Губкина%2C%2015А%2C%20Тарелкин" target="_blank" rel="noopener noreferrer">На карте <svg aria-hidden="true" class="i"><use href="#i-out"/></svg></a>
+    </div>
+  </section>
+  <section class="wrap contacts" id="contact">
+    <h2>Контакты</h2>
+    <div><h3>Заказы по телефону</h3><a href="tel:+79870435726">+7 (987) 043-57-26</a><a href="tel:+79870435727">+7 (987) 043-57-27</a></div>
+    <div><h3>Время работы</h3><span>Вс–чт с 10:05 до 21:30</span><span>Пт–сб с 10:05 до 22:00</span></div>
+    <div><h3>ВКонтакте</h3><a href="https://vk.ru/im/convo/-88187474?entrypoint=community_page&amp;tab=all" target="_blank" rel="noopener noreferrer">Написать сообщение <svg aria-hidden="true" class="i"><use href="#i-out"/></svg></a><a href="https://vk.com/tarelkin_slv" target="_blank" rel="noopener noreferrer">Наше сообщество <svg aria-hidden="true" class="i"><use href="#i-out"/></svg></a></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#home"><img src="assets/mark.svg" width="56" height="51" alt="">Тарелкин</a>
+  <p>Цены и фото из <a href="https://vk.ru/market-88187474" target="_blank" rel="noopener noreferrer">меню ВКонтакте</a>. Наличие блюд, состав и итоговую стоимость уточните у оператора.</p>
+  <a class="circle" href="#home" aria-label="Наверх"><svg aria-hidden="true" class="i"><use href="#i-arrow"/></svg></a>
+</div></footer>
+<button class="floating pill" data-cart hidden><svg aria-hidden="true" class="i"><use href="#i-bag"/></svg><span id="countLabel">Корзина</span><strong id="mobileTotal"></strong><svg aria-hidden="true" class="i"><use href="#i-next"/></svg></button>
+<dialog id="navigation" aria-label="Навигация">
+  <div class="panel-top"><a class="brand" href="#home"><img src="assets/mark.svg" width="56" height="51" alt="">Тарелкин</a><button type="button" class="circle soft" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i"><use href="#i-close"/></svg></button></div>
+  <nav aria-label="Навигация по разделам">
+    <a href="#menu" data-menu>Меню <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></a><a href="#delivery">Доставка и самовывоз <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></a>
+    <a href="#contact">Контакты <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></a>
+  </nav>
+  <div class="nav-info"><a href="tel:+79870435726">+7 (987) 043-57-26</a><span class="hours" data-hours></span></div>
+</dialog>
+<dialog id="product" aria-labelledby="dishTitle">
+  <div class="photo-tools"><button id="saveDish" class="circle favorite" aria-label="В избранное"><svg aria-hidden="true" class="i"><use href="#i-heart"/></svg></button><button type="button" class="circle soft" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i"><use href="#i-close"/></svg></button></div>
+  <div class="dish-photo" id="dishPhoto"></div>
+  <button class="photo-toggle" id="photoToggle" hidden>Фото целиком</button>
+  <div class="dish-content">
+    <p id="kind" class="sub"></p>
+    <h2 id="dishTitle"></h2>
+    <p id="details" hidden></p>
+    <div class="dish-links">
+      <a id="origin" target="_blank" rel="noopener noreferrer">Блюдо во ВКонтакте <svg aria-hidden="true" class="i"><use href="#i-out"/></svg></a>
+      <a href="tel:+79870435726"><svg aria-hidden="true" class="i"><use href="#i-phone"/></svg> Уточнить состав</a>
+    </div>
+    <div class="buy"><div id="dishPrice"></div><div id="dishBuy"></div></div>
+    <button class="pill primary" id="dishCart" hidden>Перейти в корзину <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></button>
+  </div>
+</dialog>
+<dialog id="order" class="drawer" aria-labelledby="orderTitle">
+  <div class="panel-top">
+    <button class="circle soft" id="back" aria-label="Назад" hidden><svg aria-hidden="true" class="i"><use href="#i-prev"/></svg></button>
+    <h2 id="orderTitle">Корзина</h2>
+    <button type="button" class="circle soft" data-close aria-label="Закрыть"><svg aria-hidden="true" class="i"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="cartView" class="step">
+    <div class="scroll">
+      <div id="benefit" class="benefit"><span></span><progress max="1000" aria-label="До бесплатной доставки"></progress></div>
+      <div id="items"></div>
+      <button class="clear" type="button" id="clear" hidden>Очистить корзину</button>
+    </div>
+    <div class="bottom" id="totals">
+      <div class="total"><span>Сумма блюд</span><strong id="total"></strong></div>
+      <button type="button" class="pill primary" id="checkout">Оформить заказ <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></button>
+      <a class="call-link" href="tel:+79870435726"><svg aria-hidden="true" class="i"><use href="#i-phone"/></svg> Заказать по телефону</a>
+    </div>
+  </div>
+  <form class="step" id="form" hidden>
+    <div class="scroll">
+      <fieldset class="method"><legend class="sr">Способ получения</legend>
+        <label><input type="radio" name="method" value="delivery" checked><span><svg aria-hidden="true" class="i"><use href="#i-truck"/></svg>Доставка</span></label>
+        <label><input type="radio" name="method" value="pickup"><span><svg aria-hidden="true" class="i"><use href="#i-bag"/></svg>Самовывоз</span></label>
+      </fieldset>
+      <div id="addressFields">
+        <label>Район<select name="zone"><option value="1000">Салават · город</option><option value="1500">Частный сектор</option><option value="2000">Промзона</option></select></label>
+        <label>Адрес доставки<input placeholder="Улица, дом, квартира" name="address" autocomplete="street-address" maxlength="160" required></label>
+      </div>
+      <p class="hint" id="hint"></p>
+      <label>Имя<input name="customer" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="60" required></label>
+      <label>Телефон<input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" maxlength="22" required></label>
+      <label>Комментарий <span class="sub">· необязательно</span><textarea name="note" rows="2" placeholder="Время, приборы, пожелания" maxlength="400"></textarea></label>
+      <p class="sub">Сайт подготовит текст для ВКонтакте. Чтобы передать данные оператору, отправьте сообщение в чате. Контактные данные на сайте не сохраняются после перезагрузки.</p>
+    </div>
+    <div class="bottom"><button class="pill primary" type="submit">Проверить заказ <svg aria-hidden="true" class="i"><use href="#i-next"/></svg></button></div>
+  </form>
+  <div id="review" class="step" hidden>
+    <div class="scroll">
+      <h3>Сообщение для оператора</h3>
+      <textarea id="message" aria-label="Текст заказа" readonly></textarea>
+      <button type="button" class="copy" id="copy"><svg aria-hidden="true" class="i"><use href="#i-copy"/></svg> Скопировать текст</button>
+      <p id="copyResult" role="status"></p>
+      <p class="hint">Вставьте сообщение в чат и отправьте его. Дождитесь ответа оператора с итоговой суммой и временем. До этого заказ не подтверждён.</p>
+      <span class="hours" data-hours></span>
+    </div>
+    <div class="bottom">
+      <a class="pill primary" id="toVK" href="https://vk.ru/im/convo/-88187474?entrypoint=community_page&amp;tab=all" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#i-vk"/></svg> Скопировать и открыть VK</a>
+      <a class="call-link" href="tel:+79870435726"><svg aria-hidden="true" class="i"><use href="#i-phone"/></svg> Позвонить оператору</a>
+    </div>
+  </div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>

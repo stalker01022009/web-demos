@@ -11,7 +11,9 @@
       "price": 385,
       "source": "https://vk.ru/market/product/kuritsa-s-ovoschami-88187474-2377535",
       "image": "assets/2377535.webp",
-      "source_photo_file": "YTAcq5TJQVg.jpg"
+      "source_photo_file": "YTAcq5TJQVg.jpg",
+      "weight": "315 г",
+      "description": "Фунчоза с курицей и болгарским перцем"
     },
     {
       "id": "2377528",
@@ -20,7 +22,9 @@
       "price": 419,
       "source": "https://vk.ru/market/product/kuritsa-karri-88187474-2377528",
       "image": "assets/2377528.webp",
-      "source_photo_file": "yu4nobaV9Mk.jpg"
+      "source_photo_file": "yu4nobaV9Mk.jpg",
+      "weight": "315 г",
+      "description": "Удон с курицей, зелёным горошком и овощами"
     },
     {
       "id": "2377541",
@@ -29,7 +33,9 @@
       "price": 385,
       "source": "https://vk.ru/market/product/s-moreproduktami-88187474-2377541",
       "image": "assets/2377541.webp",
-      "source_photo_file": "Y6KnNpEFvW0.jpg"
+      "source_photo_file": "Y6KnNpEFvW0.jpg",
+      "weight": "330 г",
+      "description": "Фунчоза с морепродуктами и овощами"
     },
     {
       "id": "2377531",
@@ -38,7 +44,9 @@
       "price": 440,
       "source": "https://vk.ru/market/product/svinina-po-tayski-88187474-2377531",
       "image": "assets/2377531.webp",
-      "source_photo_file": "S-k6Iror1Wc.jpg"
+      "source_photo_file": "S-k6Iror1Wc.jpg",
+      "weight": "330 г",
+      "description": "Удон со свининой, шампиньонами и овощами"
     },
     {
       "id": "2377529",
@@ -47,7 +55,9 @@
       "price": 440,
       "source": "https://vk.ru/market/product/svinina-chili-88187474-2377529",
       "image": "assets/2377529.webp",
-      "source_photo_file": "te7DNyZya4w.jpg"
+      "source_photo_file": "te7DNyZya4w.jpg",
+      "weight": "315 г",
+      "description": "Удон со свининой и перцем чили"
     },
     {
       "id": "2377521",
@@ -56,7 +66,9 @@
       "price": 440,
       "source": "https://vk.ru/market/product/chao-min-88187474-2377521",
       "image": "assets/2377521.webp",
-      "source_photo_file": "1ioFMvysTr0.jpg"
+      "source_photo_file": "1ioFMvysTr0.jpg",
+      "weight": "330 г",
+      "description": "Удон со свининой, овощами и арахисом"
     },
     {
       "id": "2377524",
@@ -65,7 +77,9 @@
       "price": 480,
       "source": "https://vk.ru/market/product/govyadina-chili-88187474-2377524",
       "image": "assets/2377524.webp",
-      "source_photo_file": "NOb4EJiVjMY.jpg"
+      "source_photo_file": "NOb4EJiVjMY.jpg",
+      "weight": "320 г",
+      "description": "Соба с говядиной, дайконом и перцем чили"
     },
     {
       "id": "2377522",
@@ -74,7 +88,9 @@
       "price": 480,
       "source": "https://vk.ru/market/product/govyadina-v-ustrichnom-souse-88187474-2377522",
       "image": "assets/2377522.webp",
-      "source_photo_file": "Ts4KfmVHNz8.jpg"
+      "source_photo_file": "Ts4KfmVHNz8.jpg",
+      "weight": "350 г",
+      "description": "Соба с говядиной, болгарским перцем и цукини"
     },
     {
       "id": "2377519",
@@ -83,7 +99,9 @@
       "price": 480,
       "source": "https://vk.ru/market/product/govyadina-s-gribami-88187474-2377519",
       "image": "assets/2377519.webp",
-      "source_photo_file": "bLomdDRBDTo.jpg"
+      "source_photo_file": "bLomdDRBDTo.jpg",
+      "weight": "330 г",
+      "description": "Соба с говядиной, грибами шиитаке и овощами"
     },
     {
       "id": "2377518",
@@ -92,7 +110,9 @@
       "price": 499,
       "source": "https://vk.ru/market/product/kalmar-s-krevetkoy-88187474-2377518",
       "image": "assets/2377518.webp",
-      "source_photo_file": "k0y5Em1TfrU.jpg"
+      "source_photo_file": "k0y5Em1TfrU.jpg",
+      "weight": "380 г",
+      "description": "Фунчоза с кальмаром, креветкой и зелёным луком"
     },
     {
       "id": "4991239",
