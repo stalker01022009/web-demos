@@ -27,13 +27,17 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
+matchMedia('(max-width: 1000px)').addEventListener('change', () => setMenu(false));
 
 // Keep the mobile shortcuts out of the way of the main actions.
 const shortcuts = $('.mobile-actions');
 const hero = $('.hero');
 const pricing = $('#price');
 function updateShortcuts() {
+  if (innerWidth > 760) {
+    shortcuts.classList.remove('visible');
+    return;
+  }
   const belowCover = hero.getBoundingClientRect().bottom <= 30;
   const beforePrices = pricing.getBoundingClientRect().top > innerHeight * 0.6;
   shortcuts.classList.toggle('visible', belowCover && beforePrices);
@@ -42,116 +46,139 @@ addEventListener('scroll', updateShortcuts, {passive: true});
 addEventListener('resize', updateShortcuts);
 updateShortcuts();
 
-// The cover and the full-size viewer both use the same five originals.
-const thumbs = $$('[data-scene]');
+// The cover and full-screen viewer share the same list of photographs.
 const scenes = $$('.scene');
+const dots = $$('[data-scene]');
+const prints = $$('[data-jump]');
 const viewer = $('#viewer');
 const photo = $('#full-photo');
-const wrap = index => (index + thumbs.length) % thumbs.length;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const wrap = n => (n + scenes.length) % scenes.length;
 let sceneIndex = 0;
 let photoIndex = 0;
 
 function showScene(index) {
   sceneIndex = wrap(index);
-  thumbs.forEach((thumb, n) => {
-    thumb.setAttribute('aria-pressed', String(n === sceneIndex));
-    scenes[n].classList.toggle('selected', n === sceneIndex);
+  scenes.forEach((image, n) => {
+    image.classList.toggle('selected', n === sceneIndex);
+    image.setAttribute('aria-hidden', n !== sceneIndex);
+    dots[n].setAttribute('aria-pressed', n === sceneIndex);
   });
-  $('#current').textContent = String(sceneIndex + 1).padStart(2, '0');
-  $('.track').style.setProperty('--progress', (sceneIndex + 1) * 100 / thumbs.length + '%');
-  $('#scene-title').textContent = thumbs[sceneIndex].dataset.title;
+  const title = dots[sceneIndex].dataset.title;
+  $('#scene-title').textContent = title;
+  $('.window').setAttribute('aria-label', 'Открыть фото целиком. ' + title);
 }
-
 function showPhoto(index) {
+  if (viewer.classList.contains('leaving')) return;
   photoIndex = wrap(index);
-  const thumb = thumbs[photoIndex];
-  const image = thumb.querySelector('img');
-  photo.src = image.src;
-  photo.alt = image.alt;
+  const scene = scenes[photoIndex];
+  photo.src = scene.src;
+  photo.alt = scene.alt;
   viewer.querySelector('figcaption').textContent =
-    thumb.dataset.title + ' · ' + (photoIndex + 1) + ' из ' + thumbs.length;
+    dots[photoIndex].dataset.title + ' · ' + (photoIndex + 1) + ' из ' + scenes.length;
+  prints.forEach((print, n) => print.setAttribute('aria-pressed', n === photoIndex));
   if (!viewer.open) viewer.showModal();
+  else if (!reduceMotion.matches) {
+    photo.classList.remove('changed');
+    void photo.offsetWidth;
+    photo.classList.add('changed');
+  }
+}
+function closePhoto() {
+  if (viewer.classList.contains('leaving')) return;
+  function finish() {
+    viewer.close();
+    viewer.classList.remove('leaving');
+  }
+  if (reduceMotion.matches) return finish();
+  viewer.classList.add('leaving');
+  Promise.allSettled(viewer.getAnimations().map(anim => anim.finished)).then(finish);
 }
 
-function controls(root, step) {
+function bindGallery(root, step) {
   root.querySelector('.prev').addEventListener('click', () => step(-1));
   root.querySelector('.next').addEventListener('click', () => step(1));
   root.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      step(event.key === 'ArrowRight' ? 1 : -1);
-      if (event.target.closest('.thumbs')) thumbs[sceneIndex].focus({preventScroll: true});
-    }
+    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+    if (event.target.closest('.dots')) dots[sceneIndex].focus({preventScroll:true});
+    if (event.target.closest('.thumbs')) prints[photoIndex].focus({preventScroll:true});
   });
   let start;
   root.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive: true});
+  root.addEventListener('touchcancel', () => {start = null}, {passive:true});
   root.addEventListener('touchend', event => {
     if (!start || event.touches.length) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (event.cancelable) event.preventDefault();
+      step(dx < 0 ? 1 : -1);
+    }
     start = null;
-  }, {passive: true});
+  }, {passive:false});
 }
-thumbs.forEach((thumb, n) => thumb.addEventListener('click', () => showScene(n)));
-$$('[data-open]').forEach(button => {
-  button.addEventListener('click', () => showPhoto(Number(button.dataset.open)));
-});
-controls(hero, delta => showScene(sceneIndex + delta));
-controls(viewer, delta => showPhoto(photoIndex + delta));
-$$('dialog').forEach(dialog => {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    const outside = event.clientX < box.left || event.clientX > box.right ||
-                    event.clientY < box.top || event.clientY > box.bottom;
-    if (dialog === viewer || outside) dialog.close();
-  });
-});
+dots.forEach((dot, n) => dot.addEventListener('click', () => showScene(n)));
+prints.forEach((print, n) => print.addEventListener('click', () => showPhoto(n)));
+$$('[data-open]').forEach(button => button.addEventListener('click', () => showPhoto(Number(button.dataset.open))));
+$('.window').addEventListener('click', () => showPhoto(sceneIndex));
+viewer.querySelector('.close').addEventListener('click', closePhoto);
+viewer.addEventListener('cancel', event => {event.preventDefault(); closePhoto()});
+viewer.addEventListener('click', event => {if (event.target === viewer) closePhoto()});
+bindGallery($('.album'), delta => showScene(sceneIndex + delta));
+bindGallery(viewer, delta => showPhoto(photoIndex + delta));
+showScene(0);
 
-// Rental estimate. The optional tub is charged once, not hourly.
+// A single firing is optional. The number of guests affects the split, not the bill.
 const hourlyRate = 2000;
 const firing = 4000;
 const hours = $('#hours');
+const guests = $('#guests');
 const tub = $('#chan');
-const booking = $('#booking');
 const day = $('#day');
 const time = $('#time');
 const money = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
-const duration = () => Math.min(+hours.max, Math.max(+hours.min, Math.round(+hours.value)));
-const total = () => money(duration() * hourlyRate + (tub.checked ? firing : 0));
-const selection = () => duration() + ' ч, ' + (tub.checked ? 'с горячим чаном' : 'без чана');
-
+const clamp = field => Math.min(+field.max, Math.max(+field.min, Math.round(+field.value)));
+const total = () => clamp(hours) * hourlyRate + (tub.checked ? firing : 0);
+const duration = () => clamp(hours) + ' ч';
+const party = () => clamp(guests) + (clamp(guests) === 1 ? ' гость' : clamp(guests) < 5 ? ' гостя' : ' гостей');
 function resetFeedback() {
-  $$('.feedback').forEach(el => el.replaceChildren());
+  $('.request .feedback').replaceChildren();
 }
 function calculate() {
-  const count = duration();
-  $('#minus').disabled = count <= +hours.min;
-  $('#plus').disabled = count >= +hours.max;
-  $('#sum').value = total();
-  $('#detail').textContent = count + ' ч × ' + money(hourlyRate) + (tub.checked ? ' + ' + money(firing) : '');
-  $('#reheat').hidden = tub.checked === false || count <= 4;
-  $('#selection').textContent = selection();
-  $('#estimate').textContent = total();
+  const count = clamp(hours);
+  const people = clamp(guests);
+  const amount = total();
+  for (const input of [hours, guests]) {
+    const current = clamp(input);
+    input.closest('.stepper').querySelector('[data-step="-1"]').disabled = current === +input.min;
+    input.closest('.stepper').querySelector('[data-step="1"]').disabled = current === +input.max;
+  }
+  $('#sum').value = money(amount);
+  $('#share').value = people > 1 ? (amount % people ? '≈ ' : '') + money(Math.round(amount/people)) + ' с человека' : '';
+  $('#detail').textContent = duration() + ' × ' + money(hourlyRate) + (tub.checked ? ' + ' + money(firing) : '');
+  $('#reheat').hidden = !tub.checked || count <= 4;
+  $('#selection').textContent = [duration(), party(), tub.checked ? 'с чаном' : 'без чана'].join(', ');
+  $('#estimate').textContent = money(amount);
   resetFeedback();
 }
-function setHours(value) {
-  hours.value = value;
-  hours.value = duration();
-  calculate();
+for (const input of [hours, guests]) {
+  const normalize = () => {input.value = clamp(input); calculate()};
+  input.addEventListener('input', calculate);
+  input.addEventListener('blur', normalize);
+  input.addEventListener('keydown', event => {if (event.key === 'Enter') input.blur()});
+  input.closest('.stepper').querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      input.value = clamp(input) + Number(button.dataset.step);
+      normalize();
+    });
+  });
 }
-$('#plus').addEventListener('click', () => setHours(duration() + 1));
-$('#minus').addEventListener('click', () => setHours(duration() - 1));
-hours.addEventListener('input', calculate);
-hours.addEventListener('blur', () => setHours(duration()));
-hours.addEventListener('keydown', event => {
-  if (event.key === 'Enter') hours.blur();
-});
 tub.addEventListener('change', calculate);
+$('#with-tub').addEventListener('click', () => {tub.checked = true; calculate()});
 calculate();
 
 // Guests can prepare a message locally. Only the administrator confirms the booking.
@@ -166,50 +193,40 @@ function dateLimits() {
   day.min = today;
   time.min = day.value === today ? now : '';
 }
-$$('[data-book]').forEach(button => {
-  button.addEventListener('click', event => {
-    if (!booking.showModal) return;
-    event.preventDefault();
-    dateLimits();
-    calculate();
-    booking.showModal();
-  });
+dateLimits();
+[day, time].forEach(field => {
+  field.addEventListener('input', () => {resetFeedback(); dateLimits()});
+  field.addEventListener('focus', dateLimits);
 });
-[day, time].forEach(field => field.addEventListener('input', () => {
-  resetFeedback();
-  dateLimits();
-}));
-$('.edit').addEventListener('click', () => booking.close());
 
-async function copyRequest(button) {
-  const feedback = button.nextElementSibling;
-  resetFeedback();
-  dateLimits();
-  if (!day.validity.valid || !time.validity.valid) {
-    if (!booking.open) booking.showModal();
-    if (day.reportValidity()) time.reportValidity();
-    return;
-  }
-  const dateText = day.value ? ' на ' + day.value.split('-').reverse().join('.') : '';
-  const timeText = time.value ? ' к ' + time.value : '';
-  const message = 'Здравствуйте! Хотим забронировать баню «Жемчужина»' +
-    dateText + timeText + '. Продолжительность — ' + selection() +
-    '. По расчёту ' + total() + '. ' +
-    (tub.checked && duration() > 4 ? 'Подскажите, понадобится ли ещё одна топка? ' : '') +
-    (day.value && time.value ? 'Это время свободно?' : 'Подскажите, пожалуйста, свободное время.');
+async function copyText(feedback, text, confirmation) {
   try {
-    await navigator.clipboard.writeText(message);
-    feedback.textContent = 'Текст скопирован. Отправьте его администратору.';
+    await navigator.clipboard.writeText(text);
+    feedback.textContent = confirmation;
   } catch {
     const field = document.createElement('textarea');
     field.readOnly = true;
-    field.setAttribute('aria-label', 'Текст заявки');
-    field.value = message;
-    feedback.textContent = 'Скопируйте этот текст для администратора';
+    field.setAttribute('aria-label', 'Текст для копирования');
+    field.value = text;
+    feedback.textContent = 'Скопируйте выделенный текст';
     feedback.append(field);
     field.focus();
     field.select();
   }
 }
-$$('[data-copy]').forEach(button => button.addEventListener('click', () => copyRequest(button)));
-
+$('[data-copy]').addEventListener('click', () => {
+  resetFeedback();
+  dateLimits();
+  if (!day.reportValidity() || !time.reportValidity()) return;
+  const when = (day.value ? ' на ' + day.value.split('-').reverse().join('.') : '') +
+               (time.value ? ' к ' + time.value : '');
+  const message = 'Здравствуйте! Хотим забронировать баню «Жемчужина»' + when +
+    '. ' + party() + ', ' + duration() + (tub.checked ? ' с горячим чаном.' : ' без чана.') +
+    ' По расчёту ' + money(total()) + '. ' +
+    (tub.checked && clamp(hours) > 4 ? 'Понадобится ли ещё одна топка? ' : '') +
+    (day.value && time.value ? 'Это время свободно?' : 'Подскажите, пожалуйста, свободное время.');
+  copyText($('.request .feedback'), message, 'Текст скопирован. Отправьте его администратору.');
+});
+$('[data-address]').addEventListener('click', () => {
+  copyText($('.contact-copy .feedback'), 'Республика Башкортостан, Салават, ул. Нуриманова, 26К', 'Адрес скопирован');
+});
